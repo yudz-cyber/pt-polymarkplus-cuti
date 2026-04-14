@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Cuti PT Polymarkplus</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">PT Polymarkplus</p>
+      <h1>Dashboard Cuti Karyawan</h1>
+      <p>Monitor status cuti, data karyawan, dan ajukan cuti baru dengan tampilan sederhana dan modern.</p>
+    </div>
+    <button id="open-form">Ajukan Cuti Baru</button>
+  </header>
+
+  <main class="container">
+    <section class="cards" aria-label="Ringkasan cuti">
+      <article class="card">
+        <p>Total Karyawan</p>
+        <h2 id="card-employees">0</h2>
+      </article>
+      <article class="card">
+        <p>Total Permintaan</p>
+        <h2 id="card-requests">0</h2>
+      </article>
+      <article class="card">
+        <p>Menunggu</p>
+        <h2 id="card-pending">0</h2>
+      </article>
+      <article class="card">
+        <p>Disetujui</p>
+        <h2 id="card-approved">0</h2>
+      </article>
+    </section>
+
+    <section class="table-section">
+      <div class="section-header">
+        <h2>Permintaan Cuti Terakhir</h2>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Karyawan</th>
+              <th>Departemen</th>
+              <th>Tipe</th>
+              <th>Periode</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="leave-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Ajukan Cuti</h3>
+        <button id="close-form" class="close-button">✕</button>
+      </div>
+      <form id="leave-form">
+        <label>
+          Karyawan
+          <select id="employee-select" required></select>
+        </label>
+        <label>
+          Tipe Cuti
+          <select id="type-select" required>
+            <option value="Cuti Tahunan">Cuti Tahunan</option>
+            <option value="Cuti Sakit">Cuti Sakit</option>
+            <option value="Cuti Penting">Cuti Penting</option>
+            <option value="Cuti Khusus">Cuti Khusus</option>
+          </select>
+        </label>
+        <div class="grid-2">
+          <label>
+            Mulai
+            <input id="start-date" type="date" required />
+          </label>
+          <label>
+            Selesai
+            <input id="end-date" type="date" required />
+          </label>
+        </div>
+        <label>
+          Alasan
+          <textarea id="reason" rows="3" placeholder="Opsional"></textarea>
+        </label>
+        <button type="submit" class="primary-button">Kirim Permintaan</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
